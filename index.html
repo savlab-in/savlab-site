@@ -1,0 +1,23 @@
+---
+layout: default
+title: "Small, private, offline Android apps"
+---
+<h1>Savlab: small, private, offline Android apps</h1>
+<p class="lede">Every Savlab app runs entirely on your phone. No account, no sign-in, and no personal data leaves your device.</p>
+
+<h2>Apps</h2>
+{% assign apps = site.data.apps %}
+{% if apps and apps.size > 0 %}
+<ul class="apps">
+  {% for app in apps %}
+  <li>
+    <div class="name">{{ app.name }}</div>
+    {% if app.summary %}<p class="summary">{{ app.summary }}</p>{% endif %}
+    {% if app.play_url %}<a href="{{ app.play_url }}">Get it on Google Play</a> · {% endif %}
+    <a href="{{ '/privacy/' | append: app.slug | append: '/' | relative_url }}">Privacy policy</a>
+  </li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="meta">The first apps are on their way.</p>
+{% endif %}

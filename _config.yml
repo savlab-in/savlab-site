@@ -1,0 +1,26 @@
+title: Savlab
+tagline: "Small, private, offline Android apps"
+description: "Savlab makes small Android apps that run entirely on your phone."
+url: "https://savlab.in"
+baseurl: ""
+lang: en
+
+# Shown on every privacy policy. Fill in before publishing.
+contact_email: "CONTACT_EMAIL_PLACEHOLDER"
+
+markdown: kramdown
+theme: null
+permalink: pretty
+
+exclude:
+  - CLAUDE.md
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - docs/
+  - scripts/
+  - tests/
+  - vendor/
+  - .bundle/
+  - .env.example
+  - lychee.toml

@@ -1,0 +1,20 @@
+# Built site and Ruby deps
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+.bundle/
+vendor/
+
+# Secrets: the rules signing key never lives in this repo
+.env
+.env.*
+!.env.example
+*.pem
+!keys/rules-public.pem
+*.key
+*.p8
+*.p12
+
+CLAUDE.local.md
+.DS_Store

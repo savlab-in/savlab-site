@@ -1,0 +1,5 @@
+---
+layout: null
+permalink: /app-ads.txt
+---
+google.com, {{ site.data.admob.publisher_id }}, DIRECT, f08c47fec0942fa0

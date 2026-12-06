@@ -1,0 +1,55 @@
+---
+layout: default
+---
+{% assign app = page.app %}
+<h1>Privacy policy: {{ app.name }}</h1>
+<p class="meta">Effective {{ page.effective_date | date: "%-d %B %Y" }}. Applies to the Android app {{ app.name }} (<code>{{ app.package }}</code>) published by Savlab.</p>
+
+<h2>In short</h2>
+<p>{{ app.name }} works on your phone. We don't ask you to create an account, and we don't collect, sell or share your personal data.{% if app.uses.admob %} The free version shows ads from Google AdMob, which is the one exception described below.{% endif %}</p>
+
+<h2>Data on your device</h2>
+<p>Everything you enter in the app, and your settings, is stored only on your phone. We (Savlab) have no server that receives it and no way to see it.</p>
+<ul>
+  <li><strong>Android backup.</strong> If you have turned on device backup, Android may include the app's data in your own Google account backup. That backup is controlled by you and Google; we cannot access it.</li>
+  <li><strong>Export and share.</strong> When you export a file or share a result, it goes only where you choose to send it.</li>
+  <li><strong>Deleting your data.</strong> Clearing the app's storage or uninstalling the app removes everything it stored on your phone.</li>
+</ul>
+
+{% if app.uses.admob %}
+<h2>Ads (Google AdMob)</h2>
+<p>The free version shows ads served by Google AdMob. To show and measure ads, Google may collect your device's advertising ID, IP address, approximate location derived from it, and how you interact with ads. Savlab does not receive this data.</p>
+<ul>
+  <li>In regions where the law requires it (such as the EEA, the UK and Switzerland), the app asks for your consent before personalised ads are shown. You can change your choice at any time under <em>Settings → Privacy choices</em>.</li>
+  <li>You can reset or delete your advertising ID in your phone's Android settings.</li>
+  <li>{% if app.uses.billing %}Buying the Pro upgrade removes all ads.{% else %}Ads are part of the free app.{% endif %}</li>
+</ul>
+<p>See <a href="https://policies.google.com/technologies/partner-sites">how Google uses information from apps that use its services</a>.</p>
+{% endif %}
+
+{% if app.uses.billing %}
+<h2>Purchases (Google Play Billing)</h2>
+<p>The optional Pro upgrade is sold through Google Play. Google handles the payment; we never see your card or payment details. The app only receives confirmation from Google Play that you own Pro, so it can unlock it again after a reinstall or on a new phone. See the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+{% endif %}
+
+{% if app.uses.crashlytics %}
+<h2>Crash reports (Firebase Crashlytics)</h2>
+<p>If the app crashes, it sends a crash report to Firebase Crashlytics so we can fix the problem. A report contains the app version, phone model, Android version, the technical details of the crash and a random installation identifier. It contains no data you entered in the app. See <a href="https://firebase.google.com/support/privacy">Privacy and Security in Firebase</a>.</p>
+{% endif %}
+
+{% if app.uses.rule_packs %}
+<h2>Rule updates</h2>
+<p>The app downloads updated tax rules from <code>https://savlab.in/rules/</code>. This is an ordinary download of a public file: like any web request, it reveals your IP address to the hosting provider (GitHub Pages), and it sends nothing about you or your data.</p>
+{% endif %}
+
+<h2>Permissions</h2>
+<p>The app requests only the Android permissions that a feature needs.{% if app.uses.admob %} Internet access is used for ads{% if app.uses.billing %} and to confirm purchases{% endif %}.{% endif %}</p>
+
+<h2>Children</h2>
+<p>{{ app.name }} is not directed at children under 13, and we do not knowingly collect information from children.</p>
+
+<h2>Changes to this policy</h2>
+<p>If this policy changes, we will update this page and its effective date.</p>
+
+<h2>Contact</h2>
+<p>Questions about privacy: <a href="mailto:{{ site.contact_email }}">{{ site.contact_email }}</a>.</p>

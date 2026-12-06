@@ -1,0 +1,45 @@
+name: Check site
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Verify signed rule packs
+        run: scripts/verify-rules.sh
+
+      - name: Test the signing scripts with a throwaway key
+        run: sh tests/rules-test.sh
+
+      - name: Build with the GitHub Pages Jekyll builder
+        uses: actions/jekyll-build-pages@v1
+        with:
+          source: ./
+          destination: ./_site
+
+      - name: Check the built site's files
+        run: |
+          for f in _site/index.html _site/privacy/sample/index.html _site/app-ads.txt _site/CNAME; do
+            test -s "$f" || { echo "::error::$f is missing from the build"; exit 1; }
+          done
+          grep -qx 'savlab.in' _site/CNAME
+          grep -Eq '^google\.com, pub-[0-9X]{16}, DIRECT, f08c47fec0942fa0$' _site/app-ads.txt
+
+      - name: Check links
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --no-progress '_site/**/*.html'
+          fail: true

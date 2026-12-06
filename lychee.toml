@@ -1,0 +1,11 @@
+# Link check for the built site (_site/). Used by .github/workflows/check.yml.
+# Root-relative links such as /privacy/sample/ resolve against the built site.
+root_dir = "_site"
+index_files = ["index.html"]
+include_mail = false
+max_retries = 3
+timeout = 20
+accept = ["200..=299", "429"]
+# Absolute links to the site itself are canonical self-references; they resolve only
+# once DNS points at GitHub Pages, and the same pages are checked locally via root_dir.
+exclude = ['^https://savlab\.in(/|$)']
