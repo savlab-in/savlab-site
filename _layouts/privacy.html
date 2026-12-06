@@ -11,7 +11,11 @@ layout: default
 <h2>Data on your device</h2>
 <p>Everything you enter in the app, and your settings, is stored only on your phone. We (Savlab) have no server that receives it and no way to see it.</p>
 <ul>
-  <li><strong>Android backup.</strong> If you have turned on device backup, Android may include the app's data in your own Google account backup. That backup is controlled by you and Google; we cannot access it.</li>
+  {% if app.uses.backup %}
+  <li><strong>Android backup.</strong> If you have turned on device backup, Android may include the app's data in your own Google account backup, so it comes back when you reinstall the app or move to a new phone. That backup is controlled by you and Google; we cannot access it.</li>
+  {% else %}
+  <li><strong>No cloud backup.</strong> The app is excluded from Android's backup to your Google account, so its data is never copied off your phone that way.</li>
+  {% endif %}
   <li><strong>Export and share.</strong> When you export a file or share a result, it goes only where you choose to send it.</li>
   <li><strong>Deleting your data.</strong> Clearing the app's storage or uninstalling the app removes everything it stored on your phone.</li>
 </ul>
@@ -43,7 +47,13 @@ layout: default
 {% endif %}
 
 <h2>Permissions</h2>
-<p>The app requests only the Android permissions that a feature needs.{% if app.uses.admob %} Internet access is used for ads{% if app.uses.billing %} and to confirm purchases{% endif %}.{% endif %}</p>
+{% assign net = "" | split: "" %}
+{% if app.uses.admob %}{% assign net = net | push: "to show ads" %}{% endif %}
+{% if app.uses.billing %}{% assign net = net | push: "to buy and confirm the Pro upgrade through Google Play" %}{% endif %}
+{% if app.uses.crashlytics %}{% assign net = net | push: "to send crash reports" %}{% endif %}
+{% if app.uses.rule_packs %}{% assign net = net | push: "to download rule updates from savlab.in" %}{% endif %}
+<p>The app requests only the Android permissions that a feature needs.
+{% if net.size > 0 %}It uses the internet only {{ net | array_to_sentence_string }}.{% else %}It does not request internet access, so nothing you enter can leave your phone through the app.{% endif %}</p>
 
 <h2>Children</h2>
 <p>{{ app.name }} is not directed at children under 13, and we do not knowingly collect information from children.</p>

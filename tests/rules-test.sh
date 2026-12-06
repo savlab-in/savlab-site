@@ -67,6 +67,43 @@ expect_fail "sign refuses a private key stored inside the repo" \
     env SAVLAB_RULES_SIGNING_KEY="$work/inside.pem" "$work/scripts/sign-rules.sh" xx
 expect_fail "verify fails with the wrong public key" "$work/scripts/verify-rules.sh" xx
 
+# Malformed manifests that carry a valid signature must fail cleanly, never with a traceback.
+"$OPENSSL" pkey -in "$keydir/throwaway.pem" -pubout -out "$work/keys/rules-public.pem"
+"$work/scripts/sign-rules.sh" xx >/dev/null
+good_sha=$(sed -n 's/.*"sha256": "\([0-9a-f]*\)".*/\1/p' "$work/rules/xx/manifest.json" | head -1)
+resign() {
+    printf '%s\n' "$1" > "$work/rules/xx/manifest.json"
+    "$OPENSSL" pkeyutl -sign -inkey "$keydir/throwaway.pem" -rawin \
+        -in "$work/rules/xx/manifest.json" -out "$work/sig.bin"
+    "$OPENSSL" base64 -A -in "$work/sig.bin" > "$work/rules/xx/manifest.json.sig"
+}
+expect_clean_fail() {
+    desc=$1 manifest=$2 message=$3
+    resign "$manifest"
+    expect_fail "$desc" "$work/scripts/verify-rules.sh" xx
+    if grep -q Traceback "$work/out.txt"; then cat "$work/out.txt" >&2; fail "$desc: traceback"; fi
+    grep -q "$message" "$work/out.txt" || { cat "$work/out.txt" >&2; fail "$desc: expected '$message'"; }
+}
+head='"format":1,"country":"xx","serial":5'
+expect_clean_fail "manifest that is not an object" '[1,2]' 'must be a JSON object'
+expect_clean_fail "files that is not a list" "{$head,\"files\":{}}" 'files must be a non-empty list'
+expect_clean_fail "file entry that is not an object" "{$head,\"files\":[\"2026-27.json\"]}" 'files\[0\] must be an object'
+expect_clean_fail "entry missing sha256" "{$head,\"files\":[{\"path\":\"2026-27.json\",\"size\":1}]}" 'exactly the keys'
+expect_clean_fail "path that is not a string" "{$head,\"files\":[{\"path\":7,\"sha256\":\"$good_sha\",\"size\":1}]}" 'files\[0\].path'
+expect_clean_fail "sha256 that is not hex" "{$head,\"files\":[{\"path\":\"2026-27.json\",\"sha256\":\"zz\",\"size\":1}]}" 'sha256 must be 64'
+expect_clean_fail "size that is not an integer" "{$head,\"files\":[{\"path\":\"2026-27.json\",\"sha256\":\"$good_sha\",\"size\":\"1\"}]}" 'size must be a non-negative integer'
+dup="{\"path\":\"2026-27.json\",\"sha256\":\"$good_sha\",\"size\":1}"
+expect_clean_fail "duplicate pack path" "{$head,\"files\":[$dup,$dup]}" 'listed twice'
+expect_clean_fail "serial that is not an integer" '{"format":1,"country":"xx","serial":"5","files":[]}' 'serial must be a positive integer'
+
+# A signed manifest with no public key must fail even when there is nothing else to check.
+rm "$work/keys/rules-public.pem"
+expect_fail "verify fails when a manifest exists but the public key is missing" "$work/scripts/verify-rules.sh"
+grep -q 'rules-public.pem is missing' "$work/out.txt" || fail "missing-key message names the key"
+cp "$work/rules/xx/manifest.json" "$work/rules/manifest.json"
+expect_fail "verify fails on files directly under rules/" "$work/scripts/verify-rules.sh"
+rm "$work/rules/manifest.json"
+
 rm -f "$keydir/throwaway.pem" "$keydir/other.pem" "$work/inside.pem"
 [ ! -e "$keydir/throwaway.pem" ] || fail "throwaway key deleted"
 pass "throwaway private keys deleted"

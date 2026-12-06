@@ -13,4 +13,5 @@ app:
     billing: false      # app sells the Pro upgrade through Google Play
     crashlytics: false  # app sends crash reports to Firebase Crashlytics
     rule_packs: false   # app downloads rule packs from savlab.in/rules/
+    backup: false       # app allows Android Auto Backup to the user's Google account
 ---

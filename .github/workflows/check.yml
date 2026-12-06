@@ -24,6 +24,12 @@ jobs:
       - name: Test the signing scripts with a throwaway key
         run: sh tests/rules-test.sh
 
+      - name: Test the placeholder check
+        run: sh tests/placeholders-test.sh
+
+      - name: No placeholders once apps are listed
+        run: scripts/check-placeholders.sh
+
       - name: Build with the GitHub Pages Jekyll builder
         uses: actions/jekyll-build-pages@v1
         with:

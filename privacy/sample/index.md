@@ -11,4 +11,5 @@ app:
     billing: true
     crashlytics: false
     rule_packs: false
+    backup: true
 ---

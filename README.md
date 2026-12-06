@@ -9,10 +9,10 @@ The static site for [savlab.in](https://savlab.in), built by GitHub Pages with p
 | `/app-ads.txt` | `app-ads.txt`, publisher id from `_data/admob.yml` |
 | `/rules/<country>/…` | signed rule packs; see [docs/rules-signing.md](docs/rules-signing.md) |
 
-Before the first release, fill in:
+Before the first app is added to `_data/apps.yml`, fill in (CI fails otherwise):
 - `contact_email` in `_config.yml`;
 - `publisher_id` in `_data/admob.yml`;
-- `keys/rules-public.pem` (see [docs/rules-signing.md](docs/rules-signing.md)).
+- `keys/rules-public.pem`: generate the key pair outside the repo, commit the public half, and only then run `scripts/sign-rules.sh` (order and commands in [docs/rules-signing.md](docs/rules-signing.md)).
 
 DNS, Pages and HTTPS setup: [docs/dns-setup.md](docs/dns-setup.md).
 
@@ -31,5 +31,7 @@ Or with Ruby: `bundle install && bundle exec jekyll build`.
 ```bash
 scripts/verify-rules.sh
 sh tests/rules-test.sh
+scripts/check-placeholders.sh
+sh tests/placeholders-test.sh
 lychee --config lychee.toml '_site/**/*.html'
 ```

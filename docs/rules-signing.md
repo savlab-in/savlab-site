@@ -28,16 +28,13 @@ keys/rules-public.pem               the public key apps use to check the signatu
 
 An app downloads `manifest.json` and `manifest.json.sig` from `https://savlab.in/rules/<country>/`, checks the signature with the public key built into the app, then downloads each pack and checks its SHA-256 against the manifest.
 
-## Signing
+## Order of steps
 
-```bash
-SAVLAB_RULES_SIGNING_KEY=~/.savlab/rules-signing.pem scripts/sign-rules.sh in
-scripts/verify-rules.sh
-```
+Do these in this order. Signing and verifying both fail until step 2 is committed.
 
-- Both scripts need OpenSSL 3 or later and `python3`. macOS's `/usr/bin/openssl` is LibreSSL and can't do this: `brew install openssl` and, if needed, set `OPENSSL=/opt/homebrew/bin/openssl`.
-- `sign-rules.sh` refuses a key stored inside the repo and a key that doesn't match `keys/rules-public.pem`.
-- CI runs `verify-rules.sh` and `tests/rules-test.sh` on every push.
+1. Generate the key pair outside the repo (below, once).
+2. Commit the public half as `keys/rules-public.pem`.
+3. Add or change packs under `rules/<country>/`, then run `scripts/sign-rules.sh <country>` and commit the packs, `manifest.json` and `manifest.json.sig` together.
 
 ## Generating the real key (once, by hand)
 
@@ -49,10 +46,12 @@ scripts/verify-rules.sh
    chmod 600 ~/.savlab/rules-signing.pem
    ```
 
-2. Write the public key into the repo and commit it:
+2. Write the public key into the repo and commit it on its own, before any signed pack:
 
    ```bash
    /opt/homebrew/bin/openssl pkey -in ~/.savlab/rules-signing.pem -pubout -out keys/rules-public.pem
+   git add keys/rules-public.pem
+   git commit -m "chore(rules): add rules signing public key"
    ```
 
 3. Back up the private key somewhere offline, such as a password manager. If it is lost, every app has to ship an update with a new public key before rules can change again. If it leaks, someone could sign fake tax rules: rotate it and ship app updates.
@@ -61,3 +60,15 @@ scripts/verify-rules.sh
    ```bash
    /opt/homebrew/bin/openssl pkey -pubin -in keys/rules-public.pem -outform DER | tail -c 32 | base64
    ```
+
+## Signing
+
+```bash
+SAVLAB_RULES_SIGNING_KEY=~/.savlab/rules-signing.pem scripts/sign-rules.sh in
+scripts/verify-rules.sh
+```
+
+- Both scripts need OpenSSL 3 or later and `python3`. macOS's `/usr/bin/openssl` is LibreSSL and can't do this: `brew install openssl` and, if needed, set `OPENSSL=/opt/homebrew/bin/openssl`.
+- `sign-rules.sh` refuses a key stored inside the repo and a key that doesn't match `keys/rules-public.pem`.
+- `verify-rules.sh` fails if any `manifest.json` or `.sig` exists while `keys/rules-public.pem` is missing.
+- CI runs `verify-rules.sh` and `tests/rules-test.sh` on every push.

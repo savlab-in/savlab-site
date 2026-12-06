@@ -7,6 +7,13 @@
 set -eu
 . "$(dirname -- "$0")/rules-common.sh"
 
+stray=$(find "$RULES_DIR" -mindepth 1 -maxdepth 1 -type f ! -name .gitkeep)
+[ -z "$stray" ] || die "files must live in rules/<country>/, not directly in rules/: $stray"
+if [ -n "$(find "$RULES_DIR" -type f \( -name manifest.json -o -name manifest.json.sig \))" ] \
+    && [ ! -f "$PUBLIC_KEY" ]; then
+    die "rules/ has a signed manifest but $PUBLIC_KEY is missing; commit the public key (docs/rules-signing.md)"
+fi
+
 if [ $# -eq 0 ]; then
     set --
     for dir in "$RULES_DIR"/*/; do
