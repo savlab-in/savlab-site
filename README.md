@@ -14,7 +14,7 @@ Before the first app is added to `_data/apps.yml`, fill in (CI fails otherwise):
 - `publisher_id` in `_data/admob.yml`;
 - `keys/rules-public.pem`: generate the key pair outside the repo, commit the public half, and only then run `scripts/sign-rules.sh` (order and commands in [docs/rules-signing.md](docs/rules-signing.md)).
 
-DNS, Pages and HTTPS setup: [docs/dns-setup.md](docs/dns-setup.md).
+Live at https://apps.savlab.in. DNS, Pages and HTTPS setup, and the remaining apex `app-ads.txt` redirect: [docs/dns-setup.md](docs/dns-setup.md).
 
 ## Build locally
 

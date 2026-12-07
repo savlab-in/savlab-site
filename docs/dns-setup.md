@@ -2,6 +2,8 @@
 
 The site is the public repo `savlab-in/savlab-site`, published from `main` at `apps.savlab.in`. The apex `savlab.in` and `www` point at a separate server and stay as they are. The domain's nameservers are Cloudflare's, so every DNS record below is added in the Cloudflare dashboard.
 
+Status (2026-12-07): steps 1–7 are done and https://apps.savlab.in is live with HTTPS. Step 8, the apex `savlab.in/app-ads.txt` redirect, is still to do: it returns 404.
+
 Checked on 2026-12-06 against:
 - GitHub: [Managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site), [Verifying your custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages), [Configuring a publishing source](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site), [Securing your site with HTTPS](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https)
 - AdMob: [app-ads.txt crawling](https://support.google.com/admob/answer/9679128)
