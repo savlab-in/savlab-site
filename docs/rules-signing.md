@@ -26,7 +26,7 @@ keys/rules-public.pem               the public key apps use to check the signatu
 
   `serial` goes up by one each time the packs change, so an app can refuse a manifest older than the one it already has.
 
-An app downloads `manifest.json` and `manifest.json.sig` from `https://savlab.in/rules/<country>/`, checks the signature with the public key built into the app, then downloads each pack and checks its SHA-256 against the manifest.
+An app downloads `manifest.json` and `manifest.json.sig` from `https://apps.savlab.in/rules/<country>/`, checks the signature with the public key built into the app, then downloads each pack and checks its SHA-256 against the manifest.
 
 ## Order of steps
 

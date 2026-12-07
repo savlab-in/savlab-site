@@ -12,6 +12,6 @@ app:
     admob: false        # app shows AdMob ads (free version)
     billing: false      # app sells the Pro upgrade through Google Play
     crashlytics: false  # app sends crash reports to Firebase Crashlytics
-    rule_packs: false   # app downloads rule packs from savlab.in/rules/
+    rule_packs: false   # app downloads rule packs from apps.savlab.in/rules/
     backup: false       # app allows Android Auto Backup to the user's Google account
 ---

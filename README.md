@@ -1,6 +1,6 @@
-# savlab.in
+# apps.savlab.in
 
-The static site for [savlab.in](https://savlab.in), built by GitHub Pages with plain Jekyll. No tracking or analytics.
+The static site for [apps.savlab.in](https://apps.savlab.in), built by GitHub Pages with plain Jekyll. No tracking or analytics.
 
 | Path | Source |
 |------|--------|

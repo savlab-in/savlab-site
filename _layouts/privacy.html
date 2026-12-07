@@ -43,7 +43,7 @@ layout: default
 
 {% if app.uses.rule_packs %}
 <h2>Rule updates</h2>
-<p>The app downloads updated tax rules from <code>https://savlab.in/rules/</code>. This is an ordinary download of a public file: like any web request, it reveals your IP address to the hosting provider (GitHub Pages), and it sends nothing about you or your data.</p>
+<p>The app downloads updated tax rules from <code>https://apps.savlab.in/rules/</code>. This is an ordinary download of a public file: like any web request, it reveals your IP address to the hosting provider (GitHub Pages), and it sends nothing about you or your data.</p>
 {% endif %}
 
 <h2>Permissions</h2>
@@ -51,7 +51,7 @@ layout: default
 {% if app.uses.admob %}{% assign net = net | push: "to show ads" %}{% endif %}
 {% if app.uses.billing %}{% assign net = net | push: "to buy and confirm the Pro upgrade through Google Play" %}{% endif %}
 {% if app.uses.crashlytics %}{% assign net = net | push: "to send crash reports" %}{% endif %}
-{% if app.uses.rule_packs %}{% assign net = net | push: "to download rule updates from savlab.in" %}{% endif %}
+{% if app.uses.rule_packs %}{% assign net = net | push: "to download rule updates from apps.savlab.in" %}{% endif %}
 <p>The app requests only the Android permissions that a feature needs.
 {% if net.size > 0 %}It uses the internet only {{ net | array_to_sentence_string }}.{% else %}It does not request internet access, so nothing you enter can leave your phone through the app.{% endif %}</p>
 
