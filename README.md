@@ -1,6 +1,6 @@
-# savlab.in
+# apps.savlab.in
 
-The static site for [savlab.in](https://savlab.in), built by GitHub Pages with plain Jekyll. No tracking or analytics.
+The static site for [apps.savlab.in](https://apps.savlab.in), built by GitHub Pages with plain Jekyll. No tracking or analytics.
 
 | Path | Source |
 |------|--------|
@@ -14,7 +14,7 @@ Before the first app is added to `_data/apps.yml`, fill in (CI fails otherwise):
 - `publisher_id` in `_data/admob.yml`;
 - `keys/rules-public.pem`: generate the key pair outside the repo, commit the public half, and only then run `scripts/sign-rules.sh` (order and commands in [docs/rules-signing.md](docs/rules-signing.md)).
 
-DNS, Pages and HTTPS setup: [docs/dns-setup.md](docs/dns-setup.md).
+Live at https://apps.savlab.in; the apex https://savlab.in/app-ads.txt redirects here. DNS, Pages, HTTPS and redirect setup: [docs/dns-setup.md](docs/dns-setup.md).
 
 ## Build locally
 

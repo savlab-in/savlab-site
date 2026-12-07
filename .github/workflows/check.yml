@@ -41,7 +41,7 @@ jobs:
           for f in _site/index.html _site/privacy/sample/index.html _site/app-ads.txt _site/CNAME; do
             test -s "$f" || { echo "::error::$f is missing from the build"; exit 1; }
           done
-          grep -qx 'savlab.in' _site/CNAME
+          grep -qx 'apps.savlab.in' _site/CNAME
           grep -Eq '^google\.com, pub-[0-9X]{16}, DIRECT, f08c47fec0942fa0$' _site/app-ads.txt
 
       - name: Check links

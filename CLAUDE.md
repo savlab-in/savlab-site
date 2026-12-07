@@ -1,6 +1,6 @@
 # savlab-site: conventions
 
-Public repo `savlab-in/savlab-site`, served by GitHub Pages at https://savlab.in. The apps live in the private monorepo `savlab-in/savlab-apps`, whose CLAUDE.md ("GitHub and releases", "Git workflow") also applies here.
+Public repo `savlab-in/savlab-site`, served by GitHub Pages at https://apps.savlab.in. The apex savlab.in is a separate server outside this repo. The apps live in the private monorepo `savlab-in/savlab-apps`, whose CLAUDE.md ("GitHub and releases", "Git workflow") also applies here.
 
 - SHA-256 object format. Plain Jekyll only (what GitHub Pages builds natively); no tracking, analytics or third-party scripts, fonts or embeds.
 - Work on `prompt/<id>-…` branches. Agents commit but never push, merge or tag.

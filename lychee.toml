@@ -6,6 +6,6 @@ include_mail = false
 max_retries = 3
 timeout = 20
 accept = ["200..=299", "429"]
-# Absolute links to the site itself are canonical self-references; they resolve only
-# once DNS points at GitHub Pages, and the same pages are checked locally via root_dir.
-exclude = ['^https://savlab\.in(/|$)']
+# Absolute links to the site itself are canonical self-references. A page added in the same
+# change is not live yet, so these are checked locally via root_dir instead.
+exclude = ['^https://apps\.savlab\.in(/|$)']
