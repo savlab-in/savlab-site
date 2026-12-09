@@ -4,4 +4,6 @@
 #   name: "Electrician Calculator"
 #   summary: "Wire size, voltage drop and conduit fill, offline."
 #   play_url: "https://play.google.com/store/apps/details?id=in.savlab.electrician"
-[]
+- slug: concrete
+  name: "Concrete Calc"
+  summary: "Cubic yards, bags of concrete and project totals, offline. Pay once for Pro, no subscription."
