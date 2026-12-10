@@ -10,3 +10,6 @@
 - slug: concrete
   name: "Concrete Calc"
   summary: "Cubic yards, bags of concrete and project totals, offline. Pay once for Pro, no subscription."
+- slug: pipefitter
+  name: "Pipe Fitter Calc"
+  summary: "Pipe offsets, rolling offsets, take-outs and full-size cut templates, offline. Pay once for Pro, no subscription."
