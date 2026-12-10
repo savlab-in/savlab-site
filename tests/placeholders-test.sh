@@ -6,8 +6,9 @@ work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT INT TERM
 mkdir -p "$work/scripts" "$work/_data"
 cp "$here/scripts/check-placeholders.sh" "$work/scripts/"
-cp "$here/_config.yml" "$work/_config.yml"
-cp "$here/_data/admob.yml" "$work/_data/admob.yml"
+# Fixtures stand in for the real files, which hold the real values once they are set.
+printf 'contact_email: "CONTACT_EMAIL_PLACEHOLDER"\n' > "$work/_config.yml"
+printf 'publisher_id: "pub-XXXXXXXXXXXXXXXX"\n' > "$work/_data/admob.yml"
 passed=0
 pass() { passed=$((passed + 1)); echo "PASS: $*"; }
 fail() { echo "FAIL: $*" >&2; exit 1; }
@@ -23,7 +24,7 @@ grep -q contact_email "$work/out.txt" && grep -q publisher_id "$work/out.txt" \
     || fail "both placeholders are reported"
 pass "listed app with both placeholders fails and names both"
 
-sed 's/CONTACT_EMAIL_PLACEHOLDER/hello@savlab.in/' "$here/_config.yml" > "$work/_config.yml"
+printf 'contact_email: "hello@savlab.in"\n' > "$work/_config.yml"
 if run; then fail "a listed app with the publisher placeholder must fail"; fi
 grep -q publisher_id "$work/out.txt" || fail "publisher id is reported"
 pass "listed app with only the publisher placeholder fails"
@@ -35,4 +36,9 @@ pass "listed app with real values passes"
 printf 'not: a list\n' > "$work/_data/apps.yml"
 if run; then fail "apps.yml that is not a list must fail"; fi
 pass "apps.yml that is not a list fails"
+cp "$here/_config.yml" "$work/_config.yml"
+cp "$here/_data/admob.yml" "$work/_data/admob.yml"
+cp "$here/_data/apps.yml" "$work/_data/apps.yml"
+run || { cat "$work/out.txt" >&2; fail "the site's own data passes"; }
+pass "the site's own data passes"
 echo "all $passed checks passed"
