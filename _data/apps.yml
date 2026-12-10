@@ -7,3 +7,6 @@
 - slug: electrician
   name: "Electrician Calc"
   summary: "Voltage drop, wire size, conduit and box fill, offline. Pay once for Pro, no subscription."
+- slug: concrete
+  name: "Concrete Calc"
+  summary: "Cubic yards, bags of concrete and project totals, offline. Pay once for Pro, no subscription."
