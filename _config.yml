@@ -6,7 +6,7 @@ baseurl: ""
 lang: en
 
 # Shown on every privacy policy. Fill in before publishing.
-contact_email: "CONTACT_EMAIL_PLACEHOLDER"
+contact_email: "contact@savlab.in"
 
 markdown: kramdown
 theme: null
